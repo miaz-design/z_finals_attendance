@@ -52,7 +52,6 @@ public class Main {
                             }
 
                             attendance.markTimeIn();
-                            System.out.println("Employee: " + attendance.getEmployeeName());
                             System.out.println("Time in recorded at " + attendance.getTimeIn());
                         }
                         case "2" -> {
@@ -65,7 +64,6 @@ public class Main {
                             }
 
                             attendance.markTimeOut();
-                            System.out.println("Employee: " + attendance.getEmployeeName());
                             System.out.println("Time out recorded at " + attendance.getTimeOut());
                         }
                         case "3" -> {
@@ -78,11 +76,10 @@ public class Main {
 
                             for (Attendance attendance : attendanceRecords.values()) {
                                 System.out.println("------------------------------");
-                                System.out.println("Employee: " + attendance.getEmployeeName());
                                 System.out.println("Employee ID: " + attendance.getEmployeeNumber());
                                 System.out.println("Time in: " + attendance.getTimeIn());
                                 System.out.println("Time out: " + attendance.getTimeOut());
-                                System.out.println("Minutes worked: " + attendance.getMinutesWorked());
+                                //System.out.println("Minutes worked: " + attendance.getMinutesWorked());
                             }
                         }
                         case "4" -> {

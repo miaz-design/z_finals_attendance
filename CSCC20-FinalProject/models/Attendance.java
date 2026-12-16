@@ -5,14 +5,15 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 
 public class Attendance {
-   private final String employeeNumber;
-   private final String employeeName;
+   private final String employeeNo;
    private LocalDateTime timeIn;
    private LocalDateTime timeOut;
+   private String remarks;
+   private LocalDateTime workDuration;
+
 
    public Attendance(String var1, String var2) {
-      this.employeeNumber = var1;
-      this.employeeName = var2;
+      this.employeeNo = var1;
    }
 
    public void markTimeIn() {
@@ -33,12 +34,16 @@ public class Attendance {
       }
    }
 
-   public String getEmployeeNumber() {
-      return this.employeeNumber;
+   public void setRemarks(String remarks) {
+      this.remarks = remarks;
    }
 
-   public String getEmployeeName() {
-      return this.employeeName;
+   public String getRemarks() {
+      return this.remarks;
+   }
+
+   public String getEmployeeNumber() {
+      return this.employeeNo;
    }
 
    public LocalDateTime getTimeIn() {
@@ -49,7 +54,8 @@ public class Attendance {
       return this.timeOut;
    }
 
-   public long getMinutesWorked() {
-      return this.timeIn != null && this.timeOut != null ? Duration.between(this.timeIn, this.timeOut).toMinutes() : 0L;
-   }
+   //This should be on the dao
+   //public long calculateDurationWorked() {
+   //   return this.timeIn != null && this.timeOut != null ? Duration.between(this.timeIn, this.timeOut).toMinutes() : 0L;
+   //}
 }
