@@ -1,21 +1,40 @@
 // Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
 package models;
 
+import java.time.LocalDate;
 //import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
+
+import dao.PersonnelDAO;
+import models.Personnel;
 
 public class Attendance {
    private final String employeeNo;
+   private String employeeName;
    private LocalDateTime timeIn;
    private LocalDateTime timeOut;
    private String remarks;
    private LocalDateTime shiftStart;
    private LocalDateTime shiftEnd;
 
+   PersonnelDAO dao = new PersonnelDAO();
 
-   public Attendance(String var1, String var2) {
-      this.employeeNo = var1;
+   public Attendance(String employeeNo) {
+      this.employeeNo = employeeNo;
+      try {
+         Personnel employeeData = dao.getByEmployeeNumber(employeeNo);
+         if (employeeData != null) {
+            this.employeeName = employeeData.getFirstName() + " " + employeeData.getLastName();
+         } else {
+            System.out.println("Employee ID not found: " + employeeNo);
+         }
+      } catch (java.sql.SQLException e) {
+         System.out.println("Database error: " + e.getMessage());
+      }
    }
+
+   //public void getEmployeeName
 
    public void checkShiftTimes() {
       if (this.shiftStart == null) {
@@ -52,12 +71,29 @@ public class Attendance {
       this.remarks = remarks;
    }
 
+   public void quickSetShiftTimes() {
+      this.shiftStart = LocalDate.now().atTime(LocalTime.of(8, 0));
+      this.shiftEnd = LocalDate.now().atTime(LocalTime.of(17, 0));
+   }
+
+   public void setShiftStart(String hour, String minute) {
+      this.shiftStart = LocalDate.now().atTime(LocalTime.of(Integer.parseInt(hour), Integer.parseInt(minute)));
+   }
+
+   public void setShiftEnd(String hour, String minute) {
+      this.shiftEnd = LocalDate.now().atTime(LocalTime.of(Integer.parseInt(hour), Integer.parseInt(minute)));
+   }
+
    public String getRemarks() {
       return this.remarks;
    }
 
    public String getEmployeeNumber() {
       return this.employeeNo;
+   }
+
+   public String getEmployeeName() {
+      return this.employeeName;
    }
 
    public LocalDateTime getTimeIn() {
