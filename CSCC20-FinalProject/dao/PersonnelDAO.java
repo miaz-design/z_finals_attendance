@@ -325,7 +325,7 @@ public class PersonnelDAO {
      * @throws SQLException If a database access error occurs.
      */
     public boolean delete(int id) throws SQLException {
-
+        
         String sql = "DELETE FROM personnel WHERE id = ?";
 
         try (Connection conn = DatabaseConnection.getConnection(null);

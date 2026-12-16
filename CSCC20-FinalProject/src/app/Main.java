@@ -118,7 +118,7 @@ public class Main {
 
         return attendanceRecords.computeIfAbsent(
             employeeNumber,
-            id -> new Attendance(id, employeeName)
+            id -> new Attendance(id)
         );
     }
 }

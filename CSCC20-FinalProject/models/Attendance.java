@@ -84,6 +84,14 @@ public class Attendance {
       this.shiftEnd = LocalDate.now().atTime(LocalTime.of(Integer.parseInt(hour), Integer.parseInt(minute)));
    }
 
+   public LocalDateTime getShiftStart() {
+      return this.shiftStart;
+   }
+
+   public LocalDateTime getShiftEnd() {
+      return this.shiftEnd;
+   }
+
    public String getRemarks() {
       return this.remarks;
    }
