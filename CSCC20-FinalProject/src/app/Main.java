@@ -20,7 +20,7 @@ public class Main {
 
     public static void main(String[] args) {
 
-        try (java.sql.Connection conn = DatabaseConnection.getConnection()) {
+        try (java.sql.Connection conn = DatabaseConnection.getConnection(null)) {
 
             DatabaseInitializer.initialize(conn);
 

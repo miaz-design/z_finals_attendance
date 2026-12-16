@@ -62,7 +62,7 @@ public class PersonnelDAO {
                 """;
 
         try (
-                Connection conn = DatabaseConnection.getConnection();
+                Connection conn = DatabaseConnection.getConnection(null);
                 PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             // Employment Information
@@ -147,7 +147,7 @@ public class PersonnelDAO {
         int count = 0;
 
         try (
-                Connection conn = DatabaseConnection.getConnection();
+                Connection conn = DatabaseConnection.getConnection(null);
                 PreparedStatement stmt = conn.prepareStatement(countSQL);
                 ResultSet rs = stmt.executeQuery()) {
 
@@ -160,7 +160,7 @@ public class PersonnelDAO {
 
         String sql = "SELECT * FROM personnel";
 
-        try (Connection conn = DatabaseConnection.getConnection();
+        try (Connection conn = DatabaseConnection.getConnection(null);
                 PreparedStatement stmt = conn.prepareStatement(sql);
                 ResultSet rs = stmt.executeQuery()) {
 
@@ -191,7 +191,7 @@ public class PersonnelDAO {
         String sql = "SELECT * FROM personnel WHERE employee_number = ?";
 
         try (
-                Connection conn = DatabaseConnection.getConnection();
+                Connection conn = DatabaseConnection.getConnection(null);
                 PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, employeeNumber);
@@ -254,7 +254,7 @@ public class PersonnelDAO {
                 WHERE id = ?
                 """;
 
-        try (Connection conn = DatabaseConnection.getConnection();
+        try (Connection conn = DatabaseConnection.getConnection(null);
                 PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             // Employment Information
@@ -328,7 +328,7 @@ public class PersonnelDAO {
 
         String sql = "DELETE FROM personnel WHERE id = ?";
 
-        try (Connection conn = DatabaseConnection.getConnection();
+        try (Connection conn = DatabaseConnection.getConnection(null);
                 PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setInt(1, id);

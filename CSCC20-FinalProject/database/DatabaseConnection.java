@@ -10,9 +10,15 @@ import java.sql.SQLException;
 public class DatabaseConnection {
 
     private static final String URL = "jdbc:sqlite:database/hris.db";
+    private static final String AttendanceDB = "jdbc:sqlite:database/attendanceUpdated.db";
 
-    public static Connection getConnection() throws SQLException {
+    public static Connection getConnection(String dbUrl) throws SQLException {
 
-        return DriverManager.getConnection(URL);
+        if (dbUrl != null && !dbUrl.isEmpty()) {
+            return DriverManager.getConnection(dbUrl);
+        } else {
+            //default
+            return DriverManager.getConnection(URL);
+        }
     }
 }
