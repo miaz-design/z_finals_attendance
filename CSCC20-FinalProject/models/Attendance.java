@@ -14,7 +14,10 @@ public class Attendance {
    private String employeeName;
    private LocalDateTime timeIn;
    private LocalDateTime timeOut;
+   private LocalDateTime duration;
    private String remarks;
+   private LocalDate workDate;
+   private String day;
    private LocalDateTime shiftStart;
    private LocalDateTime shiftEnd;
 
@@ -112,7 +115,18 @@ public class Attendance {
       return this.timeOut;
    }
 
-   //This should be on the dao
+   public LocalDateTime getDuration() {
+      return this.duration;
+   }
+
+   public LocalDate getWorkDate() {
+      return this.workDate;
+   }
+
+   public String getDay() {
+      return this.day;
+   }
+   //This should probably be on the dao
    //public long calculateDurationWorked() {
    //   return this.timeIn != null && this.timeOut != null ? Duration.between(this.timeIn, this.timeOut).toMinutes() : 0L;
    //}
