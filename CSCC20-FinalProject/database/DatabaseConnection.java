@@ -10,7 +10,7 @@ import java.sql.SQLException;
 public class DatabaseConnection {
 
     private static final String URL = "jdbc:sqlite:database/hris.db";
-    private static final String AttendanceDB = "jdbc:sqlite:database/attendanceUpdated.db";
+    //private static final String AttendanceDB = "jdbc:sqlite:database/attendanceUpdated.db";
 
     public static Connection getConnection(String dbUrl) throws SQLException {
 
