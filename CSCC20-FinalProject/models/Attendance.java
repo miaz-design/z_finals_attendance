@@ -37,6 +37,19 @@ public class Attendance {
       }
    }
 
+   public Attendance(String employeeNo, String employeeName, String timeIn, String timeOut, String duration, String remarks, String workDate, String day, String shiftStart, String shiftEnd) {
+      this.employeeNo = employeeNo;
+      this.employeeName = employeeName;
+      this.timeIn = timeIn != null ? LocalDateTime.parse(timeIn) : null;
+      this.timeOut = timeOut != null ? LocalDateTime.parse(timeOut) : null;
+      this.duration = duration != null ? LocalDateTime.parse(duration) : null;
+      this.remarks = remarks;
+      this.workDate = workDate != null ? LocalDate.parse(workDate) : null;
+      this.day = day;
+      this.shiftStart = shiftStart != null ? LocalDateTime.parse(shiftStart) : null;
+      this.shiftEnd = shiftEnd != null ? LocalDateTime.parse(shiftEnd) : null;
+   }
+
    //public void getEmployeeName
 
    public void checkShiftTimes() {
