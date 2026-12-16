@@ -4,6 +4,7 @@ import models.Attendance;
 import database.DatabaseConnection;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -28,5 +29,29 @@ public class AttendanceDAO {
             System.out.println("Error inserting attendance: " + e.getMessage());
             return false;
         }
+    }
+
+    public Attendance getAttendanceByEmployeeNumber(String employeeNumber) {
+        String sql = "SELECT * FROM 'attendance' WHERE employee_no = ?";
+        try (Connection conn = DatabaseConnection.getConnection("AttendanceDB");
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(2, employeeNumber);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return mapResultSetToAttendance(rs);
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Error retrieving attendance: " + e.getMessage());
+        }
+        return null;
+    }
+
+    public Attendance mapResultSetToAttendance(ResultSet rs) throws SQLException {
+        String employeeNo = rs.getString("employee_no");
+        Attendance attendance = new Attendance(employeeNo);
+        return attendance;
     }
 }
