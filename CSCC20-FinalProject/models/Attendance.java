@@ -1,7 +1,7 @@
 // Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
 package models;
 
-import java.time.Duration;
+//import java.time.Duration;
 import java.time.LocalDateTime;
 
 public class Attendance {
@@ -9,14 +9,26 @@ public class Attendance {
    private LocalDateTime timeIn;
    private LocalDateTime timeOut;
    private String remarks;
-   private LocalDateTime workDuration;
+   private LocalDateTime shiftStart;
+   private LocalDateTime shiftEnd;
 
 
    public Attendance(String var1, String var2) {
       this.employeeNo = var1;
    }
 
+   public void checkShiftTimes() {
+      if (this.shiftStart == null) {
+         System.out.println("Notice: Shift start time is not set. Please set the shift start time.");
+      }
+      if (this.shiftEnd == null) {
+         System.out.println("Notice: Shift end time is not set. Please set the shift end time.");
+      }
+   }
+
    public void markTimeIn() {
+      checkShiftTimes();
+
       if (this.timeIn != null) {
          throw new IllegalStateException("Employee has already timed in.");
       } else {
@@ -25,6 +37,8 @@ public class Attendance {
    }
 
    public void markTimeOut() {
+      checkShiftTimes();
+
       if (this.timeIn == null) {
          throw new IllegalStateException("Employee must time in first.");
       } else if (this.timeOut != null) {
